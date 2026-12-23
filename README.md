@@ -143,6 +143,13 @@ To also test with your real ChatGPT account, sign in with `codex login`, build t
 FIXWHY_LIVE_CODEX="$PWD/dist/FixWhy.app/Contents/Helpers/codex" FIXWHY_LIVE_HOME="$HOME/.codex" scripts/test.sh
 ```
 
+To publish a new version, push a tag. GitHub tests the app, builds it and makes the release:
+
+```sh
+git tag v0.2.0
+git push origin v0.2.0
+```
+
 Found a bug, or an explanation that's wrong or confusing? [Open an issue](https://github.com/Bawanthathilan/FixWhy/issues). Please don't include private messages.
 
 ## License

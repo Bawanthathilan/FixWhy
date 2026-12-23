@@ -34,7 +34,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleExecutable</key><string>FixWhy</string>
   <key>CFBundleIconFile</key><string>FixWhy</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleShortVersionString</key><string>0.0.0</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>15.0</string>
   <key>LSUIElement</key><true/>
@@ -51,6 +51,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </dict>
 </plist>
 PLIST
+
+plutil -replace CFBundleShortVersionString -string "${VERSION:-0.1.0}" "$APP/Contents/Info.plist"
 
 # Codex keeps OpenAI's own signature. Only FixWhy is signed here.
 codesign --verify "$APP/Contents/Helpers/codex"

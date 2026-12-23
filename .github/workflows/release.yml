@@ -1,0 +1,44 @@
+# Push a version tag, such as v0.1.0, to test, build and publish FixWhy.
+# Run it by hand from the Actions page to test and build without publishing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get Codex
+        run: npm install -g @openai/codex@0.179.0
+
+      - name: Test
+        run: scripts/test.sh
+
+      - name: Build
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then export VERSION="${GITHUB_REF_NAME#v}"; fi
+          scripts/build-app.sh
+          ditto -c -k --keepParent dist/FixWhy.app dist/FixWhy.zip
+          shasum -a 256 dist/FixWhy.zip
+
+      - name: Publish
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/FixWhy.zip --verify-tag --title "FixWhy ${GITHUB_REF_NAME#v}" --generate-notes --notes "Download **FixWhy.zip** below, then follow the [install steps](https://github.com/$GITHUB_REPOSITORY#install). macOS will block the app the first time, and the steps show how to open it.
+
+          Needs an Apple silicon Mac (M1 or newer) with macOS 15 or later.
+
+          SHA-256: $(shasum -a 256 dist/FixWhy.zip | cut -d' ' -f1)"
