@@ -3,4 +3,4 @@
 FixWhy includes the Codex command-line tool from OpenAI, unmodified.
 
 - Source: https://github.com/openai/codex
-- License: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+- License: Apache License 2.0. See `licenses/codex/LICENSE` and `licenses/codex/NOTICE`.

@@ -12,8 +12,10 @@ APP=dist/FixWhy.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Helpers" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/FixWhy" "$APP/Contents/MacOS/FixWhy"
+# Debug info holds folder names from the Mac that built the app.
+strip -S "$APP/Contents/MacOS/FixWhy"
 cp "$CODEX_BIN" "$APP/Contents/Helpers/codex"
-cp THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"
+cp -R LICENSE THIRD_PARTY_NOTICES.md licenses "$APP/Contents/Resources/"
 
 WORK="$(mktemp -d)"
 ICONS="$WORK/FixWhy.iconset"

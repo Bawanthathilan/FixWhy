@@ -42,11 +42,21 @@ FixWhy does that without the copying and pasting. My goal isn't to use it foreve
 
 ## Install
 
-There is no download yet, so you build it yourself. You need:
+You need a Mac with Apple silicon (M1 or newer) and macOS 15 or later.
 
-- a Mac with Apple silicon (M1 or newer) and macOS 15 or later
-- Swift 6, from the Xcode Command Line Tools: `xcode-select --install`
-- [Node.js](https://nodejs.org), to get OpenAI's Codex tool
+1. **[Download FixWhy](https://github.com/Bawanthathilan/FixWhy/releases/latest/download/FixWhy.zip)** and open the zip file.
+2. Move **FixWhy** to your **Applications** folder.
+3. Open FixWhy. macOS will block it the first time. Click **Done**, not Move to Trash.
+4. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to FixWhy.
+5. Click the FixWhy icon in your menu bar, then **Sign in with ChatGPT**.
+
+macOS blocks it because FixWhy isn't signed with a paid Apple Developer account, so Apple hasn't checked it. If you'd rather not allow it, you can read the code and build the app yourself.
+
+<details>
+<summary><b>Build it yourself</b></summary>
+<br>
+
+You also need Swift 6, from the Xcode Command Line Tools (`xcode-select --install`), and [Node.js](https://nodejs.org), to get OpenAI's Codex tool.
 
 ```sh
 git clone https://github.com/Bawanthathilan/FixWhy.git
@@ -57,7 +67,7 @@ ditto dist/FixWhy.app /Applications/FixWhy.app
 open /Applications/FixWhy.app
 ```
 
-Then click **Sign in with ChatGPT**. FixWhy stays in your menu bar and has no main window.
+</details>
 
 ## How to use it
 
@@ -77,7 +87,7 @@ Open **System Settings > Privacy & Security > System & App Protection Override**
 
 Before macOS 27.3, this setting is called **Accessibility**.
 
-You may need to do this again after each build, because the app you build isn't signed with an Apple Developer ID.
+You may need to do this again after each update, because FixWhy isn't signed with an Apple Developer ID.
 
 </details>
 
